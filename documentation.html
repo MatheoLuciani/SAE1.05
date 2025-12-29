@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - SAÉ 1.05</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>🔍 Network Analyzer</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="analyse.html">Python Analysis</a></li>
+                <li><a href="resultats.html">Results</a></li>
+                <li><a href="documentation.html" class="active">Documentation</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="documentation-page">
+        <section class="page-header">
+            <h2>📖 User Guide - Network Traffic Analysis Tool</h2>
+            <p>Complete documentation for IT and Network teams in India</p>
+        </section>
+
+        <div class="doc-container">
+            <aside class="doc-sidebar">
+                <h3>Table of Contents</h3>
+                <ul class="doc-nav">
+                    <li><a href="#introduction">Introduction</a></li>
+                    <li><a href="#installation">Installation</a></li>
+                    <li><a href="#python-usage">Python Script Usage</a></li>
+                    <li><a href="#excel-analysis">Excel Analysis</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting</a></li>
+                    <li><a href="#github">GitHub Repository</a></li>
+                </ul>
+            </aside>
+
+            <article class="doc-content">
+                <section id="introduction" class="doc-section">
+                    <h3>1. Introduction</h3>
+                    <div class="doc-block">
+                        <h4>Purpose</h4>
+                        <p>This tool has been developed to identify and analyze suspicious network activities causing network saturation at the India production site. It processes tcpdump log files to detect anomalies and generate actionable reports.</p>
+                        
+                        <h4>Features</h4>
+                        <ul>
+                            <li>Automatic extraction of network packet data from tcpdump files</li>
+                            <li>Detection of suspicious traffic patterns (DDoS, data exfiltration)</li>
+                            <li>CSV export for further analysis in Excel</li>
+                            <li>Web-based visualization of results (Markdown format)</li>
+                            <li>Statistical analysis and recommendations</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="installation" class="doc-section">
+                    <h3>2. Installation</h3>
+                    <div class="doc-block">
+                        <h4>Prerequisites</h4>
+                        <ul>
+                            <li>Python 3.8 or higher</li>
+                            <li>Microsoft Excel 2016 or later (or LibreOffice Calc)</li>
+                            <li>Git (for cloning the repository)</li>
+                        </ul>
+
+                        <h4>Python Libraries Required</h4>
+                        <pre><code>pip install pandas
+pip install matplotlib
+pip install markdown</code></pre>
+
+                        <h4>Clone the Repository</h4>
+                        <pre><code>git clone https://github.com/your-username/network-analyzer.git
+cd network-analyzer</code></pre>
+                    </div>
+                </section>
+
+                <section id="python-usage" class="doc-section">
+                    <h3>3. Python Script Usage</h3>
+                    <div class="doc-block">
+                        <h4>Step 1: Prepare Your Data</h4>
+                        <p>Ensure your tcpdump log file is in .txt or .log format. Place it in the <code>data/</code> folder.</p>
+
+                        <h4>Step 2: Run the Analysis Script</h4>
+                        <pre><code>python analyze_network.py --input data/tcpdump.log</code></pre>
+
+                        <h4>Step 3: View Generated Files</h4>
+                        <p>The script will generate:</p>
+                        <ul>
+                            <li><strong>output.csv</strong> - Structured data for Excel analysis</li>
+                            <li><strong>report.md</strong> - Markdown report with findings</li>
+                            <li><strong>suspicious_ips.txt</strong> - List of flagged IP addresses</li>
+                        </ul>
+
+                        <h4>Command Line Options</h4>
+                        <pre><code>python analyze_network.py [OPTIONS]
+
+Options:
+  --input, -i     Path to tcpdump log file (required)
+  --output, -o    Output CSV filename (default: output.csv)
+  --threshold, -t Packet threshold for suspicious activity (default: 1000)
+  --help, -h      Show this help message</code></pre>
+
+                        <h4>Example with Custom Options</h4>
+                        <pre><code>python analyze_network.py -i data/network_log.txt -o results.csv -t 500</code></pre>
+                    </div>
+                </section>
+
+                <section id="excel-analysis" class="doc-section">
+                    <h3>4. Excel Analysis</h3>
+                    <div class="doc-block">
+                        <h4>Opening the CSV File</h4>
+                        <ol>
+                            <li>Open Microsoft Excel</li>
+                            <li>Go to <strong>File → Open</strong></li>
+                            <li>Select the generated <code>output.csv</code> file</li>
+                            <li>Choose <strong>Delimited</strong> and select <strong>Comma</strong> as delimiter</li>
+                        </ol>
+
+                        <h4>Creating Pivot Tables</h4>
+                        <ol>
+                            <li>Select all data (Ctrl+A)</li>
+                            <li>Go to <strong>Insert → PivotTable</strong></li>
+                            <li>Place in a new worksheet</li>
+                            <li>Drag fields:
+                                <ul>
+                                    <li><strong>Rows:</strong> Source IP</li>
+                                    <li><strong>Values:</strong> Count of Packets</li>
+                                    <li><strong>Filters:</strong> Status (select "Suspicious")</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <h4>Creating Charts</h4>
+                        <p><strong>Traffic Over Time Chart:</strong></p>
+                        <ol>
+                            <li>Select Timestamp and Packet Size columns</li>
+                            <li>Insert → Line Chart</li>
+                            <li>Format the chart with appropriate labels</li>
+                        </ol>
+
+                        <p><strong>Top Sources Chart:</strong></p>
+                        <ol>
+                            <li>Create a pivot table with Source IP and packet count</li>
+                            <li>Select top 10 IPs</li>
+                            <li>Insert → Bar Chart</li>
+                        </ol>
+
+                        <h4>Using Excel Template</h4>
+                        <p>We provide a pre-configured Excel template (<code>template.xlsx</code>) with:</p>
+                        <ul>
+                            <li>Pre-defined pivot tables</li>
+                            <li>Automatic chart generation</li>
+                            <li>Conditional formatting for suspicious activities</li>
+                        </ul>
+                        <p>Simply import your CSV data into the "Data" sheet, and all visualizations will update automatically.</p>
+                    </div>
+                </section>
+
+                <section id="troubleshooting" class="doc-section">
+                    <h3>5. Troubleshooting</h3>
+                    <div class="doc-block">
+                        <h4>Common Issues</h4>
+                        
+                        <div class="trouble-item">
+                            <h5>❌ Error: "Module not found"</h5>
+                            <p><strong>Solution:</strong> Install missing Python libraries:</p>
+                            <pre><code>pip install -r requirements.txt</code></pre>
+                        </div>
+
+                        <div class="trouble-item">
+                            <h5>❌ Error: "File not found"</h5>
+                            <p><strong>Solution:</strong> Check that your input file path is correct and the file exists in the specified location.</p>
+                        </div>
+
+                        <div class="trouble-item">
+                            <h5>❌ CSV file not opening correctly in Excel</h5>
+                            <p><strong>Solution:</strong> Use the "Text to Columns" feature (Data tab) and select comma as delimiter.</p>
+                        </div>
+
+                        <div class="trouble-item">
+                            <h5>❌ No suspicious activities detected</h5>
+                            <p><strong>Solution:</strong> Try lowering the threshold value using the <code>-t</code> option:</p>
+                            <pre><code>python analyze_network.py -i data/log.txt -t 500</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="github" class="doc-section">
+                    <h3>6. GitHub Repository</h3>
+                    <div class="doc-block">
+                        <h4>Repository Structure</h4>
+                        <pre><code>network-analyzer/
+│
+├── analyze_network.py      # Main analysis script
+├── requirements.txt        # Python dependencies
+├── README.md              # Project overview
+├── template.xlsx          # Excel template
+│
+├── data/                  # Input data folder
+│   └── sample_log.txt
+│
+├── output/                # Generated results
+│   ├── output.csv
+│   ├── report.md
+│   └── suspicious_ips.txt
+│
+└── docs/                  # Additional documentation
+    └── user_guide.pdf</code></pre>
+
+                        <h4>Updating the Tool</h4>
+                        <pre><code>git pull origin main</code></pre>
+
+                        <h4>Reporting Issues</h4>
+                        <p>If you encounter any problems or have suggestions:</p>
+                        <ol>
+                            <li>Go to the <a href="#">GitHub Issues page</a></li>
+                            <li>Click "New Issue"</li>
+                            <li>Describe the problem with relevant details</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h3>7. Contact & Support</h3>
+                    <div class="doc-block">
+                        <p>For additional support, please contact:</p>
+                        <ul>
+                            <li><strong>IT Department France:</strong> support@company.fr</li>
+                            <li><strong>Network Team India:</strong> network.india@company.com</li>
+                        </ul>
+                        <p class="doc-note">⚠️ For urgent security issues, contact the security team immediately.</p>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 SAÉ 1.05 - Data Processing | BUT R&T - Semester 1</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
