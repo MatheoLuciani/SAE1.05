@@ -120,8 +120,8 @@ main {
 }
 
 .btn-primary {
-    background-color: white;
-    color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
 }
 
 .btn-primary:hover {
@@ -130,14 +130,13 @@ main {
 }
 
 .btn-secondary {
-    background-color: transparent;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: white;
-    border: 2px solid white;
 }
 
 .btn-secondary:hover {
-    background-color: white;
-    color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
 }
 
 .btn-success {
@@ -221,12 +220,21 @@ main {
 .page-header {
     text-align: center;
     margin-bottom: 3rem;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: 12px;
 }
 
 .page-header h2 {
-    font-size: 2rem;
-    color: var(--primary-color);
+    font-size: 2.5rem;
+    color: white;
     margin-bottom: 0.5rem;
+}
+
+.page-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
 }
 
 .upload-section {
@@ -390,6 +398,12 @@ main {
 .stat-content h3 {
     font-size: 2rem;
     margin-bottom: 0.25rem;
+    color: var(--primary-color);
+}
+
+.stat-content p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
 }
 
 .stat-primary { border-left: 4px solid var(--primary-color); }
@@ -443,8 +457,9 @@ main {
 /* ===== CHARTS ===== */
 .charts-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
     gap: 2rem;
+    margin-top: 2rem;
 }
 
 .chart-container {
@@ -453,6 +468,12 @@ main {
     border-radius: 12px;
     box-shadow: var(--shadow);
     margin-bottom: 2rem;
+    transition: all 0.3s ease;
+}
+
+.chart-container:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
 }
 
 .chart-placeholder {
@@ -470,6 +491,19 @@ main {
     color: var(--text-secondary);
     font-style: italic;
     font-size: 0.9rem;
+}
+
+.chart-title {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.chart-container canvas {
+    max-height: 400px;
 }
 
 /* ===== DATA TABLE ===== */
@@ -649,6 +683,85 @@ tbody tr:hover {
     margin-bottom: 1.5rem;
 }
 
+/* ===== VISUALISATION PAGE ===== */
+.input-section {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 1rem;
+    background-color: var(--light-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.controls select {
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.controls select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.alert {
+    background-color: #fee2e2;
+    border: 2px solid var(--danger-color);
+    border-left: 5px solid var(--danger-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
 /* ===== FOOTER ===== */
 footer {
     background-color: var(--dark-bg);
@@ -664,7 +777,8 @@ footer {
         gap: 1rem;
     }
     
-    .hero h2 {
+    .hero h2,
+    .page-header h2 {
         font-size: 2rem;
     }
     
@@ -685,6 +799,10 @@ footer {
     }
     
     .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
         grid-template-columns: 1fr;
     }
 }

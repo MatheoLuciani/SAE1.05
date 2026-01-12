@@ -3,107 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analyse Python - SAÉ 1.05</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Analyse - Network Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <header>
-        <nav>
-            <div class="logo">
-                <h1>🔍 Network Analyzer</h1>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-slate-800 to-slate-900 text-white shadow-lg sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">🔍</span>
+                    <h1 class="text-2xl font-bold">Network Analyzer</h1>
+                </div>
+                <div class="flex gap-6">
+                    <a href="index.html" class="px-4 py-2 rounded-lg font-medium text-gray-300 hover:text-white hover:bg-slate-700 transition">
+                        🏠 Accueil
+                    </a>
+                    <a href="analyse.html" class="px-4 py-2 rounded-lg font-medium bg-blue-600 text-white">
+                        📊 Analyse
+                    </a>
+                    <a href="resultats.html" class="px-4 py-2 rounded-lg font-medium text-gray-300 hover:text-white hover:bg-slate-700 transition">
+                        📈 Résultats
+                    </a>
+                    <a href="documentation.html" class="px-4 py-2 rounded-lg font-medium text-gray-300 hover:text-white hover:bg-slate-700 transition">
+                        📖 Documentation
+                    </a>
+                </div>
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html">Accueil</a></li>
-                <li><a href="analyse.html" class="active">Analyse Python</a></li>
-                <li><a href="resultats.html">Résultats</a></li>
-                <li><a href="documentation.html">Documentation</a></li>
-            </ul>
         </nav>
     </header>
 
-    <main class="analysis-page">
-        <section class="page-header">
-            <h2>Analyse de Données Réseau avec Python</h2>
-            <p>Téléchargez un fichier tcpdump pour lancer l'analyse automatique</p>
-        </section>
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Page Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-2xl p-8 text-center mb-8">
+            <h2 class="text-3xl font-bold mb-2">Analyse de Données Réseau</h2>
+            <p class="text-lg opacity-90">Téléchargez un fichier tcpdump pour lancer l'analyse automatique</p>
+        </div>
 
-        <section class="upload-section">
-            <div class="upload-card">
-                <div class="upload-icon">📁</div>
-                <h3>Importer un fichier tcpdump</h3>
-                <input type="file" id="fileInput" accept=".txt,.log,.pcap" class="file-input">
-                <label for="fileInput" class="btn btn-primary">Sélectionner un fichier</label>
-                <p class="file-info" id="fileName">Aucun fichier sélectionné</p>
-                <button id="analyzeBtn" class="btn btn-success" disabled>Lancer l'analyse</button>
+        <!-- Upload Section -->
+        <div class="flex justify-center mb-8">
+            <div class="bg-white p-12 rounded-xl shadow-lg text-center max-w-md w-full">
+                <div class="text-6xl mb-4">📁</div>
+                <h3 class="text-2xl font-bold mb-4">Importer un fichier tcpdump</h3>
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".txt,.log,.pcap"
+                    class="hidden"
+                />
+                <label
+                    for="fileInput"
+                    class="inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg font-bold cursor-pointer hover:shadow-lg transition-all"
+                >
+                    Sélectionner un fichier
+                </label>
+                <p id="fileName" class="mt-4 text-gray-600">
+                    Aucun fichier sélectionné
+                </p>
+                <button
+                    id="analyzeBtn"
+                    disabled
+                    class="mt-4 bg-green-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-700 transition-all disabled:bg-gray-300 disabled:cursor-not-allowed"
+                >
+                    Lancer l'analyse
+                </button>
             </div>
-        </section>
+        </div>
 
-        <section class="analysis-steps">
-            <h3>Étapes de traitement</h3>
-            <div class="steps-grid">
-                <div class="step" id="step1">
-                    <div class="step-number">1</div>
-                    <h4>Extraction</h4>
-                    <p>Lecture et parsing du fichier tcpdump</p>
-                    <div class="step-status">⏳ En attente</div>
+        <!-- Analysis Steps -->
+        <div id="stepsSection" class="bg-white p-8 rounded-xl shadow-lg mb-8 hidden">
+            <h3 class="text-2xl font-bold mb-6 text-center">Étapes de traitement</h3>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div id="step1" class="text-center">
+                    <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-2xl font-bold mb-3 bg-gray-200 text-gray-400">
+                        1
+                    </div>
+                    <h4 class="font-bold mb-2">Extraction</h4>
+                    <p class="text-sm text-gray-600 mb-2">Lecture et parsing du fichier</p>
+                    <div class="step-status text-sm text-gray-400">⏳ En attente</div>
                 </div>
-                <div class="step" id="step2">
-                    <div class="step-number">2</div>
-                    <h4>Analyse</h4>
-                    <p>Identification des patterns suspects</p>
-                    <div class="step-status">⏳ En attente</div>
+
+                <div id="step2" class="text-center">
+                    <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-2xl font-bold mb-3 bg-gray-200 text-gray-400">
+                        2
+                    </div>
+                    <h4 class="font-bold mb-2">Analyse</h4>
+                    <p class="text-sm text-gray-600 mb-2">Identification des patterns</p>
+                    <div class="step-status text-sm text-gray-400">⏳ En attente</div>
                 </div>
-                <div class="step" id="step3">
-                    <div class="step-number">3</div>
-                    <h4>Export CSV</h4>
-                    <p>Génération du fichier exploitable</p>
-                    <div class="step-status">⏳ En attente</div>
+
+                <div id="step3" class="text-center">
+                    <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-2xl font-bold mb-3 bg-gray-200 text-gray-400">
+                        3
+                    </div>
+                    <h4 class="font-bold mb-2">Export CSV</h4>
+                    <p class="text-sm text-gray-600 mb-2">Génération du fichier</p>
+                    <div class="step-status text-sm text-gray-400">⏳ En attente</div>
                 </div>
-                <div class="step" id="step4">
-                    <div class="step-number">4</div>
-                    <h4>Résultats</h4>
-                    <p>Affichage des anomalies détectées</p>
-                    <div class="step-status">⏳ En attente</div>
+
+                <div id="step4" class="text-center">
+                    <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-2xl font-bold mb-3 bg-gray-200 text-gray-400">
+                        4
+                    </div>
+                    <h4 class="font-bold mb-2">Résultats</h4>
+                    <p class="text-sm text-gray-600 mb-2">Affichage des anomalies</p>
+                    <div class="step-status text-sm text-gray-400">⏳ En attente</div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <section class="results-section" id="resultsSection" style="display: none;">
-            <h3>Résultats de l'analyse</h3>
-            <div class="results-grid">
-                <div class="result-card">
-                    <h4>Paquets analysés</h4>
-                    <p class="result-number" id="totalPackets">0</p>
-                </div>
-                <div class="result-card">
-                    <h4>Activités suspectes</h4>
-                    <p class="result-number highlight" id="suspiciousActivities">0</p>
-                </div>
-                <div class="result-card">
-                    <h4>IP sources uniques</h4>
-                    <p class="result-number" id="uniqueIPs">0</p>
-                </div>
-                <div class="result-card">
-                    <h4>Bande passante utilisée</h4>
-                    <p class="result-number" id="bandwidth">0 MB</p>
-                </div>
-            </div>
-
-            <div class="suspicious-list">
-                <h4>🚨 Activités suspectes détectées</h4>
-                <div id="suspiciousList"></div>
-            </div>
-
-            <div class="export-buttons">
-                <button class="btn btn-primary" id="downloadCSV">📥 Télécharger CSV</button>
-                <button class="btn btn-secondary" id="downloadReport">📄 Télécharger Rapport</button>
-            </div>
-        </section>
-
-        <section class="code-example">
-            <h3>Exemple de code Python utilisé</h3>
-            <pre><code class="python">
-# Exemple d'extraction de données tcpdump
+        <!-- Code Example -->
+        <div class="bg-white p-8 rounded-xl shadow-lg">
+            <h3 class="text-2xl font-bold mb-4">Exemple de code Python utilisé</h3>
+            <pre class="bg-slate-900 text-gray-100 p-6 rounded-lg overflow-x-auto"><code># Exemple d'extraction de données tcpdump
 import re
 import csv
 from collections import Counter
@@ -128,15 +141,17 @@ def analyze_tcpdump(filename):
     suspicious = [(ip, count) for ip, count in ip_counter.items() 
                   if count > 1000]
     
-    return packets, suspicious
-            </code></pre>
-        </section>
+    return packets, suspicious</code></pre>
+        </div>
     </main>
 
-    <footer>
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white text-center py-8 mt-12">
         <p>&copy; 2025 SAÉ 1.05 - Traiter des données | BUT R&T - Semestre 1</p>
+        <p class="text-gray-400 text-sm mt-2">Network Analyzer v2.0 - Enhanced Edition</p>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- Script d'analyse -->
+    <script src="analyzer.js"></script>
 </body>
 </html>

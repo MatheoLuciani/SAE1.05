@@ -3,74 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SAÉ 1.05 - Analyse Réseau</title>
-    <link rel="stylesheet" href="style.css">
+    <title>SAÉ 1.05 - Network Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <header>
-        <nav>
-            <div class="logo">
-                <h1>🔍 Network Analyzer</h1>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-slate-800 to-slate-900 text-white shadow-lg sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">🔍</span>
+                    <h1 class="text-2xl font-bold">Network Analyzer</h1>
+                </div>
+                <div class="flex gap-6">
+                    <a href="index.html" class="px-4 py-2 rounded-lg font-medium bg-blue-600 text-white">
+                        🏠 Accueil
+                    </a>
+                    <a href="analyse.html" class="px-4 py-2 rounded-lg font-medium text-gray-300 hover:text-white hover:bg-slate-700 transition">
+                        📊 Analyse
+                    </a>
+                    <a href="resultats.html" class="px-4 py-2 rounded-lg font-medium text-gray-300 hover:text-white hover:bg-slate-700 transition">
+                        📈 Résultats
+                    </a>
+                    <a href="documentation.html" class="px-4 py-2 rounded-lg font-medium text-gray-300 hover:text-white hover:bg-slate-700 transition">
+                        📖 Documentation
+                    </a>
+                </div>
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">Accueil</a></li>
-                <li><a href="analyse.html">Analyse Python</a></li>
-                <li><a href="resultats.html">Résultats</a></li>
-                <li><a href="documentation.html">Documentation</a></li>
-            </ul>
         </nav>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <h2>Analyse de Trafic Réseau</h2>
-                <p class="subtitle">Identification des activités suspectes sur le réseau du site en Inde</p>
-                <div class="hero-buttons">
-                    <a href="analyse.html" class="btn btn-primary">Commencer l'analyse</a>
-                    <a href="documentation.html" class="btn btn-secondary">Documentation</a>
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-2xl p-12 text-center mb-8">
+            <h2 class="text-4xl font-bold mb-4">Analyse de Trafic Réseau</h2>
+            <p class="text-xl mb-8 opacity-90">
+                Identification des activités suspectes sur le réseau du site en Inde
+            </p>
+            <div class="flex gap-4 justify-center">
+                <a href="analyse.html" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition-all shadow-lg">
+                    Commencer l'analyse
+                </a>
+                <a href="documentation.html" class="bg-blue-500 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-400 transition-all">
+                    Documentation
+                </a>
+            </div>
+        </section>
+
+        <!-- Info Cards -->
+        <section class="grid md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                <div class="text-5xl mb-4">📊</div>
+                <h3 class="text-xl font-bold text-blue-600 mb-2">Traitement Python</h3>
+                <p class="text-gray-600 mb-4">
+                    Extraction et analyse automatique des données tcpdump avec génération de fichiers CSV
+                </p>
+                <a href="analyse.html" class="text-blue-600 font-semibold hover:underline">
+                    En savoir plus →
+                </a>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                <div class="text-5xl mb-4">📈</div>
+                <h3 class="text-xl font-bold text-blue-600 mb-2">Visualisation Avancée</h3>
+                <p class="text-gray-600 mb-4">
+                    Graphiques interactifs et tableaux de bord pour identifier les anomalies réseau
+                </p>
+                <a href="resultats.html" class="text-blue-600 font-semibold hover:underline">
+                    Voir les résultats →
+                </a>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                <div class="text-5xl mb-4">📖</div>
+                <h3 class="text-xl font-bold text-blue-600 mb-2">Documentation</h3>
+                <p class="text-gray-600 mb-4">
+                    Guide d'utilisation complet en anglais pour l'équipe en Inde
+                </p>
+                <a href="documentation.html" class="text-blue-600 font-semibold hover:underline">
+                    Consulter →
+                </a>
+            </div>
+        </section>
+
+        <!-- Context Section -->
+        <section class="bg-white p-8 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-blue-600 mb-6">Contexte du Projet</h2>
+            <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-600">
+                <p class="mb-3"><strong>Problématique :</strong> Le réseau de l'entreprise sature.</p>
+                <p class="mb-3">
+                    L'administrateur réseau a détecté <span class="text-red-600 font-bold">2 activités suspectes</span> 
+                    sur le site de production en Inde.
+                </p>
+                <p class="mb-3">
+                    Les méthodes traditionnelles (configurations, tests, Wireshark) n'ont donné aucun résultat.
+                </p>
+                <p><strong>Solution :</strong> Analyse approfondie des données tcpdump avec Python et visualisations interactives.</p>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="mt-8 bg-white p-8 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold text-blue-600 mb-6">Fonctionnalités Principales</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="flex gap-4">
+                    <div class="text-3xl">🔍</div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-2">Détection Automatique</h3>
+                        <p class="text-gray-600">
+                            Identification automatique des patterns d'attaque DDoS, exfiltration de données et trafic anormal
+                        </p>
+                    </div>
                 </div>
-            </div>
-        </section>
 
-        <section class="info-cards">
-            <div class="card">
-                <div class="card-icon">📊</div>
-                <h3>Traitement Python</h3>
-                <p>Extraction et analyse automatique des données tcpdump avec génération de fichiers CSV</p>
-                <a href="analyse.html" class="card-link">En savoir plus →</a>
-            </div>
+                <div class="flex gap-4">
+                    <div class="text-3xl">📊</div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-2">Analyse en Temps Réel</h3>
+                        <p class="text-gray-600">
+                            Traitement instantané des fichiers tcpdump avec affichage progressif des résultats
+                        </p>
+                    </div>
+                </div>
 
-            <div class="card">
-                <div class="card-icon">📈</div>
-                <h3>Visualisation Excel</h3>
-                <p>Graphiques et tableaux croisés dynamiques pour identifier les anomalies réseau</p>
-                <a href="resultats.html" class="card-link">Voir les résultats →</a>
-            </div>
+                <div class="flex gap-4">
+                    <div class="text-3xl">💾</div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-2">Export Multiple</h3>
+                        <p class="text-gray-600">
+                            Génération de rapports CSV pour Excel et rapports Markdown avec recommandations
+                        </p>
+                    </div>
+                </div>
 
-            <div class="card">
-                <div class="card-icon">📖</div>
-                <h3>Documentation</h3>
-                <p>Guide d'utilisation complet en anglais pour l'équipe en Inde</p>
-                <a href="documentation.html" class="card-link">Consulter →</a>
-            </div>
-        </section>
-
-        <section class="problem-statement">
-            <h2>Contexte du Projet</h2>
-            <div class="context-box">
-                <p><strong>Problématique :</strong> Le réseau de l'entreprise sature.</p>
-                <p>L'administrateur réseau a détecté <span class="highlight">2 activités suspectes</span> sur le site de production en Inde.</p>
-                <p>Les méthodes traditionnelles (configurations, tests, Wireshark) n'ont donné aucun résultat.</p>
-                <p><strong>Solution :</strong> Analyse approfondie des données tcpdump avec Python et Excel.</p>
+                <div class="flex gap-4">
+                    <div class="text-3xl">🛡️</div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-2">Recommandations Sécurité</h3>
+                        <p class="text-gray-600">
+                            Conseils personnalisés basés sur les anomalies détectées avec actions correctives
+                        </p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer>
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white text-center py-8 mt-12">
         <p>&copy; 2025 SAÉ 1.05 - Traiter des données | BUT R&T - Semestre 1</p>
+        <p class="text-gray-400 text-sm mt-2">Network Analyzer v2.0 - Enhanced Edition</p>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

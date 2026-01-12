@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphiques - Network Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>🔍 Network Analyzer</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="analyse.html">Analyse Python</a></li>
+                <li><a href="resultats.html">Résultats</a></li>
+                <li><a href="documentation.html">Documentation</a></li>
+                <li><a href="graphiques.html" class="active">Graphiques</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h2>📊 Visualisation de Trafic Réseau</h2>
+            <p>Analyse graphique automatique de vos données tcpdump</p>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label>📋 Collez vos données réseau (Format: Heure | IP Source | IP Dest | Protocole | Paquets | Statut)</label>
+                <textarea id="dataInput" placeholder="14:23:15 192.168.1.1 10.0.0.1 TCP 1460 Suspicious
+14:23:16 192.168.1.1 10.0.0.2 TCP 1460 Suspicious
+14:23:17 10.0.1.5 185.2.20.1 HTTPS 6535 Normal
+14:23:18 192.168.1.5 8.8.8.8 DNS 64 Normal
+14:23:19 10.0.1.25 10.0.1.30 SSH 256 Normal"></textarea>
+            </div>
+
+            <div class="controls">
+                <select id="chartType">
+                    <option value="all">📊 Tous les graphiques</option>
+                    <option value="protocol">📡 Par Protocole</option>
+                    <option value="status">🔒 Par Statut</option>
+                    <option value="timeline">⏱️ Timeline</option>
+                    <option value="traffic">📈 Volume de trafic</option>
+                </select>
+                <button class="btn btn-primary" onclick="generateCharts()">🚀 Générer les graphiques</button>
+            </div>
+        </div>
+
+        <div id="statsContainer"></div>
+        <div id="chartsContainer" class="charts-grid"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 SAÉ 1.05 - Traiter des données | BUT R&T - Semestre 1</p>
+    </footer>
+
+    <script>
+        let charts = [];
+
+        function parseData(text) {
+            const lines = text.trim().split('\n');
+            const data = [];
+
+            for (let line of lines) {
+                if (!line.trim()) continue;
+                
+                const parts = line.split(/\s+/);
+                if (parts.length >= 6) {
+                    data.push({
+                        time: parts[0],
+                        sourceIP: parts[1],
+                        destIP: parts[2],
+                        protocol: parts[3],
+                        packets: parseInt(parts[4]),
+                        status: parts[5]
+                    });
+                }
+            }
+
+            return data;
+        }
+
+        function generateStats(data) {
+            const totalPackets = data.reduce((sum, d) => sum + d.packets, 0);
+            const suspiciousCount = data.filter(d => d.status === 'Suspicious').length;
+            const uniqueProtocols = [...new Set(data.map(d => d.protocol))].length;
+            const uniqueIPs = [...new Set([...data.map(d => d.sourceIP), ...data.map(d => d.destIP)])].length;
+
+            return { totalPackets, suspiciousCount, uniqueProtocols, uniqueIPs };
+        }
+
+        function displayStats(stats) {
+            const container = document.getElementById('statsContainer');
+            container.innerHTML = `
+                <div class="summary-stats">
+                    <div class="stat-box stat-primary">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-content">
+                            <h3>${stats.totalPackets}</h3>
+                            <p>Paquets totaux</p>
+                        </div>
+                    </div>
+                    <div class="stat-box stat-danger">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-content">
+                            <h3>${stats.suspiciousCount}</h3>
+                            <p>Connexions suspectes</p>
+                        </div>
+                    </div>
+                    <div class="stat-box stat-info">
+                        <div class="stat-icon">📡</div>
+                        <div class="stat-content">
+                            <h3>${stats.uniqueProtocols}</h3>
+                            <p>Protocoles uniques</p>
+                        </div>
+                    </div>
+                    <div class="stat-box stat-warning">
+                        <div class="stat-icon">🌐</div>
+                        <div class="stat-content">
+                            <h3>${stats.uniqueIPs}</h3>
+                            <p>Adresses IP uniques</p>
+                        </div>
+                    </div>
+                </div>
+                ${stats.suspiciousCount > 0 ? `
+                    <div class="alert">
+                        ⚠️ <strong>Alerte sécurité:</strong> ${stats.suspiciousCount} activité(s) suspecte(s) détectée(s) dans le réseau
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function createProtocolChart(data) {
+            const protocols = {};
+            data.forEach(d => {
+                protocols[d.protocol] = (protocols[d.protocol] || 0) + d.packets;
+            });
+
+            return {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(protocols),
+                    datasets: [{
+                        data: Object.values(protocols),
+                        backgroundColor: [
+                            '#2563eb',
+                            '#7c3aed',
+                            '#f59e0b',
+                            '#16a34a',
+                            '#dc2626'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { 
+                                color: '#0f172a',
+                                padding: 15,
+                                font: { size: 12, weight: '600' }
+                            }
+                        }
+                    }
+                }
+            };
+        }
+
+        function createStatusChart(data) {
+            const suspicious = data.filter(d => d.status === 'Suspicious').length;
+            const normal = data.filter(d => d.status === 'Normal').length;
+
+            return {
+                type: 'bar',
+                data: {
+                    labels: ['Normal', 'Suspicious'],
+                    datasets: [{
+                        label: 'Nombre de connexions',
+                        data: [normal, suspicious],
+                        backgroundColor: ['#16a34a', '#dc2626'],
+                        borderRadius: 8,
+                        borderWidth: 2,
+                        borderColor: ['#15803d', '#b91c1c']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#64748b', font: { weight: '600' } },
+                            grid: { color: '#e2e8f0' }
+                        },
+                        x: {
+                            ticks: { color: '#0f172a', font: { weight: '600' } },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            };
+        }
+
+        function createTimelineChart(data) {
+            const timeData = {};
+            data.forEach(d => {
+                const time = d.time.substring(0, 5);
+                timeData[time] = (timeData[time] || 0) + d.packets;
+            });
+
+            return {
+                type: 'line',
+                data: {
+                    labels: Object.keys(timeData),
+                    datasets: [{
+                        label: 'Paquets par minute',
+                        data: Object.values(timeData),
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#2563eb',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#0f172a', font: { weight: '600' } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#64748b', font: { weight: '600' } },
+                            grid: { color: '#e2e8f0' }
+                        },
+                        x: {
+                            ticks: { color: '#0f172a', font: { weight: '600' } },
+                            grid: { color: '#e2e8f0' }
+                        }
+                    }
+                }
+            };
+        }
+
+        function createTrafficChart(data) {
+            const ipTraffic = {};
+            data.forEach(d => {
+                ipTraffic[d.sourceIP] = (ipTraffic[d.sourceIP] || 0) + d.packets;
+            });
+
+            const topIPs = Object.entries(ipTraffic)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10);
+
+            return {
+                type: 'bar',
+                data: {
+                    labels: topIPs.map(([ip]) => ip),
+                    datasets: [{
+                        label: 'Paquets envoyés',
+                        data: topIPs.map(([, packets]) => packets),
+                        backgroundColor: '#7c3aed',
+                        borderRadius: 8,
+                        borderWidth: 2,
+                        borderColor: '#6d28d9'
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#0f172a', font: { weight: '600' } }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: { color: '#64748b', font: { weight: '600' } },
+                            grid: { color: '#e2e8f0' }
+                        },
+                        y: {
+                            ticks: { color: '#0f172a', font: { weight: '600' } },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            };
+        }
+
+        function generateCharts() {
+            const input = document.getElementById('dataInput').value;
+            const chartType = document.getElementById('chartType').value;
+
+            if (!input.trim()) {
+                alert('⚠️ Veuillez coller vos données réseau !');
+                return;
+            }
+
+            charts.forEach(chart => chart.destroy());
+            charts = [];
+
+            const data = parseData(input);
+            
+            if (data.length === 0) {
+                alert('⚠️ Format de données invalide. Vérifiez le format attendu.');
+                return;
+            }
+
+            const stats = generateStats(data);
+            displayStats(stats);
+
+            const container = document.getElementById('chartsContainer');
+            container.innerHTML = '';
+
+            const chartsToCreate = [];
+
+            if (chartType === 'all' || chartType === 'protocol') {
+                chartsToCreate.push({ title: '📡 Répartition par Protocole', config: createProtocolChart(data) });
+            }
+            if (chartType === 'all' || chartType === 'status') {
+                chartsToCreate.push({ title: '🔒 Statut des Connexions', config: createStatusChart(data) });
+            }
+            if (chartType === 'all' || chartType === 'timeline') {
+                chartsToCreate.push({ title: '⏱️ Timeline du Trafic', config: createTimelineChart(data) });
+            }
+            if (chartType === 'all' || chartType === 'traffic') {
+                chartsToCreate.push({ title: '📊 Top 10 IPs Sources', config: createTrafficChart(data) });
+            }
+
+            chartsToCreate.forEach(({ title, config }) => {
+                const div = document.createElement('div');
+                div.className = 'chart-container';
+                div.innerHTML = `
+                    <h3 class="chart-title">${title}</h3>
+                    <canvas></canvas>
+                `;
+                container.appendChild(div);
+
+                const canvas = div.querySelector('canvas');
+                const chart = new Chart(canvas, config);
+                charts.push(chart);
+            });
+        }
+
+        // Auto-generate with sample data on page load
+        window.addEventListener('load', () => {
+            const sampleData = `14:23:16 192.168.1.105 10.0.0.2 TCP 1460 Suspicious
+14:23:17 10.0.2.78 185.220.101.45 HTTPS 65535 Suspicious
+14:23:18 192.168.1.50 8.8.8.8 DNS 64 Normal
+14:23:19 10.0.1.25 10.0.1.30 SSH 256 Normal`;
+            
+            document.getElementById('dataInput').value = sampleData;
+            generateCharts();
+        });
+    </script>
+</body>
+</html>

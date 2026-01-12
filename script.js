@@ -45,33 +45,29 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// ===== FONCTION D'ANALYSE =====
+
+// ===== FONCTION D'ANALYSE (simulation côté front) =====
 function startAnalysis() {
     const steps = ['step1', 'step2', 'step3', 'step4'];
     let currentStep = 0;
     
-    // Désactiver le bouton pendant l'analyse
     const analyzeBtn = document.getElementById('analyzeBtn');
     analyzeBtn.disabled = true;
     analyzeBtn.textContent = 'Analyse en cours...';
     
-    // Animation des étapes
     const interval = setInterval(function() {
         if (currentStep < steps.length) {
             const stepElement = document.getElementById(steps[currentStep]);
             const statusDiv = stepElement.querySelector('.step-status');
             
-            // Marquer l'étape comme en cours
             statusDiv.textContent = '⏳ En cours...';
             statusDiv.style.color = '#f59e0b';
             
-            // Simuler le traitement
             setTimeout(function() {
                 statusDiv.textContent = '✅ Terminé';
                 statusDiv.style.color = '#16a34a';
                 currentStep++;
                 
-                // Si toutes les étapes sont terminées
                 if (currentStep === steps.length) {
                     clearInterval(interval);
                     showResults();
@@ -83,29 +79,25 @@ function startAnalysis() {
     }, 1500);
 }
 
-// ===== AFFICHAGE DES RÉSULTATS =====
+
+// ===== AFFICHAGE DES RÉSULTATS (page analyse) =====
 function showResults() {
     const resultsSection = document.getElementById('resultsSection');
     
     if (resultsSection) {
-        // Afficher la section des résultats
         resultsSection.style.display = 'block';
-        
-        // Animer l'apparition
         resultsSection.style.opacity = '0';
         setTimeout(() => {
             resultsSection.style.transition = 'opacity 0.5s ease';
             resultsSection.style.opacity = '1';
         }, 100);
         
-        // Générer des données simulées
         animateNumbers();
         displaySuspiciousActivities();
-        
-        // Scroll vers les résultats
         resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 }
+
 
 // ===== ANIMATION DES CHIFFRES =====
 function animateNumbers() {
@@ -135,7 +127,8 @@ function animateValue(element, start, end, duration, suffix = '') {
     }, 16);
 }
 
-// ===== AFFICHAGE DES ACTIVITÉS SUSPECTES =====
+
+// ===== AFFICHAGE DES ACTIVITÉS SUSPECTES (page analyse) =====
 function displaySuspiciousActivities() {
     const suspiciousList = document.getElementById('suspiciousList');
     
@@ -166,10 +159,10 @@ function displaySuspiciousActivities() {
     }
 }
 
-// ===== TÉLÉCHARGEMENT DE FICHIERS =====
+
+// ===== TÉLÉCHARGEMENT DE FICHIERS (page analyse + résultats) =====
 function downloadFile(type) {
     if (type === 'csv') {
-        // Créer un CSV simulé
         const csvContent = `Timestamp,Source IP,Destination IP,Protocol,Size,Status
 14:23:15,192.168.1.105,10.0.0.1,TCP,1460,Suspicious
 14:23:16,192.168.1.105,10.0.0.2,TCP,1460,Suspicious
@@ -179,27 +172,26 @@ function downloadFile(type) {
         
         downloadCSV(csvContent, 'network_analysis.csv');
     } else if (type === 'report') {
-        // Créer un rapport Markdown simulé
         const reportContent = `# Network Analysis Report
 
 ## Summary
-- **Total Packets Analyzed:** 15,234
-- **Suspicious Activities:** 2
-- **Unique IP Sources:** 47
-- **Network Saturation:** 89%
+- Total Packets Analyzed: 15,234
+- Suspicious Activities: 2
+- Unique IP Sources: 47
+- Network Saturation: 89%
 
 ## Critical Findings
 
 ### Activity #1: DDoS Attack Pattern
-- **Source IP:** 192.168.1.105
-- **Packets Sent:** 8,947 in 10 minutes
-- **Status:** CRITICAL
+- Source IP: 192.168.1.105
+- Packets Sent: 8,947 in 10 minutes
+- Status: CRITICAL
 
 ### Activity #2: Data Exfiltration
-- **Source IP:** 10.0.2.78
-- **Data Volume:** 2.3 GB
-- **Destination:** 185.220.101.45 (External)
-- **Status:** CRITICAL
+- Source IP: 10.0.2.78
+- Data Volume: 2.3 GB
+- Destination: 185.220.101.45 (External)
+- Status: CRITICAL
 
 ## Recommendations
 1. Block IP 192.168.1.105 immediately
@@ -234,7 +226,8 @@ function downloadTextFile(content, filename) {
     window.URL.revokeObjectURL(url);
 }
 
-// ===== SMOOTH SCROLL POUR LA NAVIGATION =====
+
+// ===== SMOOTH SCROLL POUR LA NAVIGATION (si ancres internes) =====
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
@@ -247,6 +240,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
 
 // ===== ANIMATION AU SCROLL =====
 const observerOptions = {
@@ -263,7 +257,6 @@ const observer = new IntersectionObserver(function(entries) {
     });
 }, observerOptions);
 
-// Observer les éléments à animer
 document.addEventListener('DOMContentLoaded', function() {
     const elementsToAnimate = document.querySelectorAll('.card, .stat-box, .finding-card, .recommendation-item');
     elementsToAnimate.forEach(el => {
@@ -274,7 +267,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// ===== HIGHLIGHT DE LA NAVIGATION ACTIVE =====
+
+// ===== HIGHLIGHT DE LA NAVIGATION ACTIVE (pour la doc) =====
 window.addEventListener('scroll', function() {
     const sections = document.querySelectorAll('.doc-section');
     const navLinks = document.querySelectorAll('.doc-nav a');
@@ -283,7 +277,6 @@ window.addEventListener('scroll', function() {
     
     sections.forEach(section => {
         const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
         if (window.pageYOffset >= (sectionTop - 200)) {
             current = section.getAttribute('id');
         }
@@ -299,48 +292,109 @@ window.addEventListener('scroll', function() {
     });
 });
 
+
 // ===== CONSOLE MESSAGE =====
 console.log('%c🔍 Network Analyzer - SAÉ 1.05', 'color: #2563eb; font-size: 20px; font-weight: bold;');
 console.log('%cDéveloppé pour l\'analyse de trafic réseau', 'color: #64748b; font-size: 12px;');
 console.log('%cBUT R&T - Semestre 1', 'color: #64748b; font-size: 12px;');
 
-async function dessinerGraphique() {
+
+// ===== GRAPHIQUES POUR LA PAGE RÉSULTATS =====
+async function dessinerGraphiquesResultats() {
     try {
-        // 1. On va chercher le fichier JSON créé par Python
         const reponse = await fetch('stats.json');
+        if (!reponse.ok) throw new Error('stats.json introuvable');
         const donnees = await reponse.json();
 
-        // 2. On dessine le graphique des PROTOCOLES (Camembert)
-        const ctxProtocol = document.getElementById('protocolChart').getContext('2d');
-        new Chart(ctxProtocol, {
-            type: 'pie', // Un camembert c'est top pour les protocoles
-            data: {
-                labels: donnees.labels_protocoles, 
-                datasets: [{
-                    data: donnees.valeurs_protocoles,
-                    backgroundColor: ['#e74c3c', '#2ecc71', '#f1c40f', '#3498db']
-                }]
-            }
-        });
+        const loading = document.getElementById('loadingMessage');
+        const results = document.getElementById('resultsContainer');
+        if (loading) loading.style.display = 'none';
+        if (results) results.style.display = 'block';
 
-        // 3. On dessine le graphique des IP (Barres)
-        const ctxIP = document.getElementById('ipChart').getContext('2d');
-        new Chart(ctxIP, {
-            type: 'bar',
-            data: {
-                labels: donnees.labels_ips,
-                datasets: [{
-                    label: 'Nombre de paquets',
-                    data: donnees.valeurs_ips,
-                    backgroundColor: '#3498db'
-                }]
-            }
-        });
+        // Trafic horaire
+        const trafficCanvas = document.getElementById('trafficChart');
+        if (trafficCanvas && window.Chart) {
+            const ctxTraffic = trafficCanvas.getContext('2d');
+            new Chart(ctxTraffic, {
+                type: 'line',
+                data: {
+                    labels: donnees.heures,
+                    datasets: [{
+                        label: 'Paquets par heure',
+                        data: donnees.trafic,
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.15)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: true }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#0f172a' } },
+                        y: { beginAtZero: true, ticks: { color: '#64748b' } }
+                    }
+                }
+            });
+        }
 
+        // Protocoles
+        const protocolCanvas = document.getElementById('protocolChart');
+        if (protocolCanvas && window.Chart) {
+            const ctxProt = protocolCanvas.getContext('2d');
+            const labelsProt = ['TCP', 'UDP', 'ICMP', 'AUTRE'];
+
+            new Chart(ctxProt, {
+                type: 'pie',
+                data: {
+                    labels: labelsProt,
+                    datasets: [{
+                        data: donnees.protocoles,
+                        backgroundColor: ['#e74c3c', '#2ecc71', '#f1c40f', '#3498db']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // Top IP
+        const ipCanvas = document.getElementById('ipChart');
+        if (ipCanvas && window.Chart) {
+            const ctxIP = ipCanvas.getContext('2d');
+            new Chart(ctxIP, {
+                type: 'bar',
+                data: {
+                    labels: donnees.labels_ips,
+                    datasets: [{
+                        label: 'Nombre de paquets',
+                        data: donnees.valeurs_ips,
+                        backgroundColor: '#3498db'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#0f172a' } },
+                        y: { beginAtZero: true, ticks: { color: '#64748b' } }
+                    }
+                }
+            });
+        }
     } catch (erreur) {
-        console.log("Le fichier stats.json n'est pas encore disponible ou le serveur n'est pas lancé.");
+        console.error("Erreur lors du chargement de stats.json :", erreur);
     }
 }
 
-// On lance la fonction au chargement de la page
-window.onload = dessinerGraphique;
+// On ne casse pas les autres onload : on ajoute un listener
+window.addEventListener('load', dessinerGraphiquesResultats);

@@ -1,6 +1,0 @@
-Timestamp,Source IP,Destination IP,Protocol,Size,Status
-14:23:15,192.168.1.105,10.0.0.1,TCP,1460,Suspicious
-14:23:16,192.168.1.105,10.0.0.2,TCP,1460,Suspicious
-14:23:17,10.0.2.78,185.220.101.45,HTTPS,65535,Suspicious
-14:23:18,192.168.1.50,8.8.8.8,DNS,64,Normal
-14:23:19,10.0.1.25,10.0.1.30,SSH,256,Normal

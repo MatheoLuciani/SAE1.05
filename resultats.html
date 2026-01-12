@@ -17,243 +17,210 @@
                 <li><a href="analyse.html">Analyse Python</a></li>
                 <li><a href="resultats.html" class="active">Résultats</a></li>
                 <li><a href="documentation.html">Documentation</a></li>
+                <li><a href="graphiques.html">Graphiques</a></li>
             </ul>
         </nav>
     </header>
 
     <main class="results-page">
-        <section class="page-header">
-            <h2>Résultats de l'Analyse Réseau</h2>
-            <p>Visualisation des données et identification des problèmes</p>
+        <!-- Message pendant le chargement -->
+        <section id="loadingMessage" class="page-header">
+            <h2>Analyse en cours...</h2>
+            <p>Merci de patienter pendant le traitement des données réseau.</p>
         </section>
 
-        <section class="summary-stats">
-            <div class="stat-box stat-primary">
-                <div class="stat-icon">📊</div>
-                <div class="stat-content">
-                    <h3>15,234</h3>
-                    <p>Paquets analysés</p>
-                </div>
-            </div>
-            <div class="stat-box stat-warning">
-                <div class="stat-icon">⚠️</div>
-                <div class="stat-content">
-                    <h3>2</h3>
-                    <p>Activités suspectes</p>
-                </div>
-            </div>
-            <div class="stat-box stat-info">
-                <div class="stat-icon">🌐</div>
-                <div class="stat-content">
-                    <h3>47</h3>
-                    <p>IP sources uniques</p>
-                </div>
-            </div>
-            <div class="stat-box stat-danger">
-                <div class="stat-icon">📈</div>
-                <div class="stat-content">
-                    <h3>89%</h3>
-                    <p>Saturation réseau</p>
-                </div>
-            </div>
-        </section>
+        <!-- Contenu des résultats (caché au départ) -->
+        <div id="resultsContainer" style="display:none;">
+            <section class="page-header">
+                <h2>Résultats de l'Analyse Réseau</h2>
+                <p>Visualisation des données et identification des problèmes</p>
+            </section>
 
-        <section class="findings">
-            <h3>🔍 Principales Découvertes</h3>
-            <div class="findings-grid">
-                <div class="finding-card alert-high">
-                    <div class="finding-header">
-                        <span class="finding-badge">CRITIQUE</span>
-                        <h4>Activité Suspecte #1</h4>
-                    </div>
-                    <div class="finding-details">
-                        <p><strong>Type :</strong> DDoS Attack Pattern</p>
-                        <p><strong>IP Source :</strong> 192.168.1.105</p>
-                        <p><strong>Paquets envoyés :</strong> 8,947 en 10 minutes</p>
-                        <p><strong>Destination :</strong> Multiple (flood attack)</p>
-                        <p class="finding-description">
-                            Trafic anormalement élevé provenant d'une seule source. 
-                            Pattern typique d'une attaque par déni de service.
-                        </p>
+            <section class="summary-stats">
+                <div class="stat-box stat-primary">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3>15,234</h3>
+                        <p>Paquets analysés</p>
                     </div>
                 </div>
-
-                <div class="finding-card alert-high">
-                    <div class="finding-header">
-                        <span class="finding-badge">CRITIQUE</span>
-                        <h4>Activité Suspecte #2</h4>
-                    </div>
-                    <div class="finding-details">
-                        <p><strong>Type :</strong> Data Exfiltration</p>
-                        <p><strong>IP Source :</strong> 10.0.2.78</p>
-                        <p><strong>Volume de données :</strong> 2.3 GB transférés</p>
-                        <p><strong>Destination :</strong> 185.220.101.45 (externe)</p>
-                        <p class="finding-description">
-                            Transfert massif de données vers une adresse IP externe non autorisée. 
-                            Possible exfiltration de données sensibles.
-                        </p>
+                <div class="stat-box stat-warning">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-content">
+                        <h3>2</h3>
+                        <p>Activités suspectes</p>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <section class="charts-section">
-            <h3>📈 Graphiques et Statistiques Dynamiques</h3>
-    
-            <div class="chart-container">
-                <h4>Trafic réseau par heure</h4>
-                <div class="chart-wrapper">
-                    <canvas id="trafficChart"></canvas>
+                <div class="stat-box stat-info">
+                    <div class="stat-icon">🌐</div>
+                    <div class="stat-content">
+                        <h3>47</h3>
+                        <p>IP sources uniques</p>
+                    </div>
                 </div>
-            </div>
+                <div class="stat-box stat-danger">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-content">
+                        <h3>89%</h3>
+                        <p>Saturation réseau</p>
+                    </div>
+                </div>
+            </section>
 
-            <div class="charts-grid">
+            <section class="findings">
+                <h3>🔍 Principales Découvertes</h3>
+                <div class="findings-grid">
+                    <div class="finding-card alert-high">
+                        <div class="finding-header">
+                            <span class="finding-badge">CRITIQUE</span>
+                            <h4>Activité Suspecte #1</h4>
+                        </div>
+                        <div class="finding-details">
+                            <p><strong>Type :</strong> DDoS Attack Pattern</p>
+                            <p><strong>IP Source :</strong> 192.168.1.105</p>
+                            <p><strong>Paquets envoyés :</strong> 8,947 en 10 minutes</p>
+                            <p><strong>Destination :</strong> Multiple (flood attack)</p>
+                            <p class="finding-description">
+                                Trafic anormalement élevé provenant d'une seule source.
+                                Pattern typique d'une attaque par déni de service.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="finding-card alert-high">
+                        <div class="finding-header">
+                            <span class="finding-badge">CRITIQUE</span>
+                            <h4>Activité Suspecte #2</h4>
+                        </div>
+                        <div class="finding-details">
+                            <p><strong>Type :</strong> Data Exfiltration</p>
+                            <p><strong>IP Source :</strong> 10.0.2.78</p>
+                            <p><strong>Volume de données :</strong> 2.3 GB transférés</p>
+                            <p><strong>Destination :</strong> 185.220.101.45 (externe)</p>
+                            <p class="finding-description">
+                                Transfert massif de données vers une adresse IP externe non autorisée.
+                                Possible exfiltration de données sensibles.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="charts-section">
+                <h3>📈 Graphiques et Statistiques Dynamiques</h3>
+
                 <div class="chart-container">
-                    <h4>Distribution des protocoles</h4>
+                    <h4>Trafic réseau par heure</h4>
                     <div class="chart-wrapper">
-                        <canvas id="protocolChart"></canvas>
+                        <canvas id="trafficChart"></canvas>
                     </div>
                 </div>
-                <div class="chart-container">
-                    <h4>Top IP Sources (Volume)</h4>
-                    <div class="chart-wrapper">
-                        <canvas id="ipChart"></canvas>
+
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h4>Distribution des protocoles</h4>
+                        <div class="chart-wrapper">
+                            <canvas id="protocolChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h4>Top IP Sources (Volume)</h4>
+                        <div class="chart-wrapper">
+                            <canvas id="ipChart"></canvas>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-        <script>
-    // Fonction pour charger les données depuis votre futur fichier JSON
-            async function loadRealData() {
-                try {
-            // Ici, on imagine que votre script Python exporte un fichier 'stats.json'
-                    const response = await fetch('stats.json');
-                    const data = await response.json();
+            <section class="data-table">
+                <h3>📋 Tableau des Données (Extrait CSV)</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>IP Source</th>
+                                <th>IP Destination</th>
+                                <th>Protocole</th>
+                                <th>Taille (bytes)</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody">
+                            <tr>
+                                <td>14:23:15</td>
+                                <td>192.168.1.105</td>
+                                <td>10.0.0.1</td>
+                                <td>TCP</td>
+                                <td>1460</td>
+                                <td><span class="status-badge status-suspicious">Suspect</span></td>
+                            </tr>
+                            <tr>
+                                <td>14:23:16</td>
+                                <td>192.168.1.105</td>
+                                <td>10.0.0.2</td>
+                                <td>TCP</td>
+                                <td>1460</td>
+                                <td><span class="status-badge status-suspicious">Suspect</span></td>
+                            </tr>
+                            <tr>
+                                <td>14:23:17</td>
+                                <td>10.0.2.78</td>
+                                <td>185.220.101.45</td>
+                                <td>HTTPS</td>
+                                <td>65535</td>
+                                <td><span class="status-badge status-suspicious">Suspect</span></td>
+                            </tr>
+                            <tr>
+                                <td>14:23:18</td>
+                                <td>192.168.1.50</td>
+                                <td>8.8.8.8</td>
+                                <td>DNS</td>
+                                <td>64</td>
+                                <td><span class="status-badge status-normal">Normal</span></td>
+                            </tr>
+                            <tr>
+                                <td>14:23:19</td>
+                                <td>10.0.1.25</td>
+                                <td>10.0.1.30</td>
+                                <td>SSH</td>
+                                <td>256</td>
+                                <td><span class="status-badge status-normal">Normal</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button class="btn btn-primary">📥 Télécharger CSV complet</button>
+                <button class="btn btn-primary" id="downloadReport">📄 Télécharger Rapport</button>
+            </section>
 
-                    // 1. Graphique de Trafic (Courbe)
-                    new Chart(document.getElementById('trafficChart'), {
-                        type: 'line',
-                        data: {
-                            labels: data.heures, 
-                            datasets: [{
-                                label: 'Paquets par minute',
-                                data: data.trafic,
-                                borderColor: '#3498db',
-                                backgroundColor: 'rgba(52, 152, 219, 0.2)',
-                                fill: true
-                            }]
-                        }
-                    });
-
-            // 2. Graphique Protocoles (Camembert)
-                    new Chart(document.getElementById('protocolChart'), {
-                        type: 'pie',
-                        data: {
-                            labels: ['TCP', 'UDP', 'ICMP', 'HTTP'],
-                            datasets: [{
-                                data: data.protocoles,
-                                backgroundColor: ['#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6']
-                            }]
-                        }
-                    });
-
-                } catch (error) {
-                    console.log("En attente des données du script Python...");
-                }
-            }
-    
-            window.onload = loadRealData;
-        </script>
-
-        <section class="data-table">
-            <h3>📋 Tableau des Données (Extrait CSV)</h3>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Timestamp</th>
-                            <th>IP Source</th>
-                            <th>IP Destination</th>
-                            <th>Protocole</th>
-                            <th>Taille (bytes)</th>
-                            <th>Statut</th>
-                        </tr>
-                    </thead>
-                    <tbody id="dataTableBody">
-                        <tr>
-                            <td>14:23:15</td>
-                            <td>192.168.1.105</td>
-                            <td>10.0.0.1</td>
-                            <td>TCP</td>
-                            <td>1460</td>
-                            <td><span class="status-badge status-suspicious">Suspect</span></td>
-                        </tr>
-                        <tr>
-                            <td>14:23:16</td>
-                            <td>192.168.1.105</td>
-                            <td>10.0.0.2</td>
-                            <td>TCP</td>
-                            <td>1460</td>
-                            <td><span class="status-badge status-suspicious">Suspect</span></td>
-                        </tr>
-                        <tr>
-                            <td>14:23:17</td>
-                            <td>10.0.2.78</td>
-                            <td>185.220.101.45</td>
-                            <td>HTTPS</td>
-                            <td>65535</td>
-                            <td><span class="status-badge status-suspicious">Suspect</span></td>
-                        </tr>
-                        <tr>
-                            <td>14:23:18</td>
-                            <td>192.168.1.50</td>
-                            <td>8.8.8.8</td>
-                            <td>DNS</td>
-                            <td>64</td>
-                            <td><span class="status-badge status-normal">Normal</span></td>
-                        </tr>
-                        <tr>
-                            <td>14:23:19</td>
-                            <td>10.0.1.25</td>
-                            <td>10.0.1.30</td>
-                            <td>SSH</td>
-                            <td>256</td>
-                            <td><span class="status-badge status-normal">Normal</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <button class="btn btn-primary">📥 Télécharger CSV complet</button>
-        </section>
-
-        <section class="recommendations">
-            <h3>💡 Recommandations</h3>
-            <div class="recommendation-list">
-                <div class="recommendation-item">
-                    <div class="rec-icon">🛡️</div>
-                    <div class="rec-content">
-                        <h4>Bloquer l'IP 192.168.1.105</h4>
-                        <p>Mettre en place un blocage immédiat au niveau du firewall pour empêcher l'attaque DDoS</p>
+            <section class="recommendations">
+                <h3>💡 Recommandations</h3>
+                <div class="recommendation-list">
+                    <div class="recommendation-item">
+                        <div class="rec-icon">🛡️</div>
+                        <div class="rec-content">
+                            <h4>Bloquer l'IP 192.168.1.105</h4>
+                            <p>Mettre en place un blocage immédiat au niveau du firewall pour empêcher l'attaque DDoS</p>
+                        </div>
+                    </div>
+                    <div class="recommendation-item">
+                        <div class="rec-icon">🔒</div>
+                        <div class="rec-content">
+                            <h4>Isoler le poste 10.0.2.78</h4>
+                            <p>Enquête nécessaire sur l'exfiltration de données. Isolation du poste compromis requise.</p>
+                        </div>
+                    </div>
+                    <div class="recommendation-item">
+                        <div class="rec-icon">📊</div>
+                        <div class="rec-content">
+                            <h4>Surveillance accrue</h4>
+                            <p>Mise en place d'un monitoring continu avec alertes automatiques sur les patterns anormaux</p>
+                        </div>
                     </div>
                 </div>
-                <div class="recommendation-item">
-                    <div class="rec-icon">🔒</div>
-                    <div class="rec-content">
-                        <h4>Isoler le poste 10.0.2.78</h4>
-                        <p>Enquête nécessaire sur l'exfiltration de données. Isolation du poste compromis requise.</p>
-                    </div>
-                </div>
-                <div class="recommendation-item">
-                    <div class="rec-icon">📊</div>
-                    <div class="rec-content">
-                        <h4>Surveillance accrue</h4>
-                        <p>Mise en place d'un monitoring continu avec alertes automatiques sur les patterns anormaux</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+            </section>
+        </div>
     </main>
 
     <footer>
